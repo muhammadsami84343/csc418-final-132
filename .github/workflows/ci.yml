@@ -26,7 +26,8 @@ jobs:
           distribution: temurin
           java-version: '17'
           cache: maven
-      - run: mvn -B package -DskipTests
+      # Maven Central can answer 429 (Too Many Requests); wait and retry once
+      - run: mvn -B -ntp package -DskipTests || (sleep 60 && mvn -B -ntp package -DskipTests)
       - uses: docker/setup-qemu-action@v3
       - uses: docker/setup-buildx-action@v3
       - uses: docker/build-push-action@v6
