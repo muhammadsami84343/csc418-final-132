@@ -7,7 +7,7 @@ public class Calculator {
     static final int C = 2; // N mod 13
 
     public long score(int x) {
-        return (long) x * K + C;
+        return (long) x * K + C + 1;
     }
 
     public int add(int a, int b) {
