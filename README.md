@@ -15,3 +15,4 @@ CSC418 Final Lab, FA23-BSE-132 (N = 132).
 - `ansible/`: node_exporter, Prometheus and alert rules
 
 Monitoring setup: `cd ansible && ansible-playbook -i inventory.ini playbook.yml`
+..
